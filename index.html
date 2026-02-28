@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantumPay.no – Kvantesikre betalingsløsninger og fremtidens fintech</title>
+<meta name="description" content="QuantumPay.no er Norges ressurs for kvantesikre betalingsløsninger. Forstå hvordan kvantedatamaskiner truer finansiell infrastruktur, og hvordan post-kvante kryptografi beskytter betalinger, SWIFT, kortnettverk og kryptovaluta.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quantumpay.no/">
+<meta property="og:title" content="QuantumPay.no – Kvantesikre betalingsløsninger og fremtidens fintech">
+<meta property="og:description" content="Hvordan kvantedatamaskiner truer finansiell infrastruktur, og hvordan post-kvante kryptografi beskytter fremtidens betalinger.">
+<meta property="og:url" content="https://quantumpay.no/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="QuantumPay.no">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f59e0b'/><stop offset='1' stop-color='%23f97316'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%230a0804'/><rect x='6' y='9' width='20' height='14' rx='3' fill='none' stroke='url(%23g)' stroke-width='1.5'/><line x1='6' y1='14' x2='26' y2='14' stroke='url(%23g)' stroke-width='1'/><circle cx='11' cy='19' r='2' fill='url(%23g)'/></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"QuantumPay.no","url":"https://quantumpay.no","description":"Norges ressurs for kvantesikre betalingsløsninger og fintech-sikkerhet.","parentOrganization":{"@type":"Organization","name":"IT-FIRMA","url":"https://it-firma.no"},"sameAs":["https://aiquantum.no","https://qubits.no","https://quantumcloud.no","https://quantumsec.no","https://quantumsecurity.no"]},
+{"@type":"WebSite","name":"QuantumPay.no","url":"https://quantumpay.no","description":"Norges ressurs for kvantesikre betalinger, fintech-sikkerhet og post-kvante kryptografi i finanssektoren."},
+{"@type":"Article","headline":"Kvantesikre betalingsløsninger: Slik beskytter du finansiell infrastruktur","author":{"@type":"Organization","name":"QuantumPay.no"},"publisher":{"@type":"Organization","name":"QuantumPay.no","url":"https://quantumpay.no"},"datePublished":"2026-02-28","dateModified":"2026-02-28","description":"Komplett gjennomgang av kvantetrusler mot betalingssystemer, post-kvante kryptografi for finans, SWIFT-sikkerhet, PCI DSS, kryptovaluta og digitale sentralbankvalutaer.","mainEntityOfPage":"https://quantumpay.no/","keywords":"kvantesikre betalinger, post-kvante kryptografi, fintech, SWIFT, PCI DSS, kryptovaluta, Q-Day, betalingssikkerhet, quantum-safe payments, Norge"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Er betalingssystemer sårbare for kvanteangrep?","acceptedAnswer":{"@type":"Answer","text":"Ja. Betalingssystemer bruker RSA og ECC for autentisering, nøkkelutveksling og digitale signaturer. Shors algoritme kan bryte begge. SWIFT, kortnettverk, nettbank og mobilbetaling er alle berørt. Forberedelser bør starte umiddelbart."}},
+{"@type":"Question","name":"Hva skjer med Bitcoin og kryptovaluta ved Q-Day?","acceptedAnswer":{"@type":"Answer","text":"Bitcoin bruker ECDSA for transaksjonssignaturer. En kvantedatamaskin med ~2500 logiske qubits kan forfalske signaturer. Adresser som har sendt transaksjoner har eksponert offentlige nøkler og er mest sårbare. Bitcoin-samfunnet diskuterer migrering til kvantesikre signaturer."}},
+{"@type":"Question","name":"Hva er post-kvante kryptografi for betalinger?","acceptedAnswer":{"@type":"Answer","text":"Post-kvante kryptografi bruker matematiske problemer som er resistente mot kvanteangrep. CRYSTALS-Kyber erstatter RSA/ECDH for nøkkelutveksling. CRYSTALS-Dilithium erstatter RSA/ECDSA for signaturer. Disse er standardisert av NIST og implementeres allerede av store finansinstitusjoner."}},
+{"@type":"Question","name":"Hvordan påvirker kvantedatamaskiner SWIFT?","acceptedAnswer":{"@type":"Answer","text":"SWIFT bruker TLS med RSA/ECC for å sikre meldinger mellom banker. En kvantedatamaskin kan bryte denne krypteringen og potensielt manipulere transaksjoner. SWIFT har startet evaluering av post-kvante løsninger, men full migrering vil ta år."}},
+{"@type":"Question","name":"Hva bør norske banker gjøre nå?","acceptedAnswer":{"@type":"Answer","text":"Gjennomfør kryptografisk inventar, implementer kryptoagilitet, test CRYSTALS-Kyber/Dilithium i pilotprosjekter, og følg regulatoriske krav fra Finanstilsynet og EBA. Samarbeid med leverandører om kvantesikre oppdateringer."}},
+{"@type":"Question","name":"Er Vipps og BankID trygge mot kvanteangrep?","acceptedAnswer":{"@type":"Answer","text":"BankID bruker RSA-sertifikater som er sårbare for Shors algoritme. Vipps avhenger av BankID og bankenes infrastruktur. Begge må migrere til post-kvante kryptografi. Tidslinjen for norsk migrering bør følge europeiske standarder."}},
+{"@type":"Question","name":"Hva er Harvest Now Decrypt Later i finanskontekst?","acceptedAnswer":{"@type":"Answer","text":"Angripere fanger opp kryptert finansiell kommunikasjon i dag med planen om å dekryptere den når kvantedatamaskiner blir kraftige nok. Transaksjonsdata, kontoinformasjon og forretningshemmeligheter med lang verdi er spesielt utsatt."}},
+{"@type":"Question","name":"Hva er digitale sentralbankvalutaer og kvantesikkerhet?","acceptedAnswer":{"@type":"Answer","text":"CBDC-er (Central Bank Digital Currencies) som digitale kroner designes for lang levetid og må derfor være kvantesikre fra starten. Norges Bank og ECB evaluerer post-kvante kryptografi i sine CBDC-prosjekter."}},
+{"@type":"Question","name":"Når må betalingssystemer være kvantesikre?","acceptedAnswer":{"@type":"Answer","text":"NIST anbefaler at migrering starter nå. EBA og Finanstilsynet forventes å innføre krav innen 2028-2030. Full kvantesikkerhet bør være på plass før Q-Day, estimert til 2030-2040. Gitt at migrering tar 5-10 år for store systemer, haster det."}},
+{"@type":"Question","name":"Hva koster det å migrere til kvantesikre betalinger?","acceptedAnswer":{"@type":"Answer","text":"Kostnadene varierer enormt basert på systemkompleksitet. Kryptografisk inventar og risikovurdering er relativt rimelig. Implementering av kryptoagilitet krever arkitekturendringer. Selve algoritmebyttet er teknisk overkommelig. Den største kostnaden er testing og validering av alle systemer."}}
+]}
+]}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0804;--bg2:#120e06;--g1:rgba(255,255,255,0.025);--g2:rgba(255,255,255,0.045);--gb:rgba(255,255,255,0.04);--gbh:rgba(255,255,255,0.09);--c:#f59e0b;--c2:#eab308;--c3:#fbbf24;--v:#f97316;--v2:#fb923c;--m:#ef4444;--w:#a855f7;--t:#c8b8a0;--td:#6e5e46;--tb:#fff8ee;--mw:1120px;--r:18px;--rs:12px}
+@keyframes fu{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gp{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes sh{0%{background-position:-300% 0}100%{background-position:300% 0}}
+@keyframes od{0%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-35px) scale(1.07)}66%{transform:translate(-25px,40px) scale(.94)}100%{transform:translate(0,0) scale(1)}}
+@keyframes od2{0%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}100%{transform:translate(0,0)}}
+@keyframes rr{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;color:var(--t);line-height:1.78;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:.022;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.gbg{position:fixed;inset:0;pointer-events:none;opacity:.018;background-image:linear-gradient(rgba(245,158,11,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,.2) 1px,transparent 1px);background-size:72px 72px}
+#pb{position:fixed;top:0;left:0;height:2px;z-index:10002;width:0;background:linear-gradient(90deg,var(--c),var(--v),var(--m),var(--c));background-size:300% 100%;animation:sh 4s linear infinite;box-shadow:0 0 20px var(--c),0 0 40px rgba(249,115,22,.3)}
+header{position:sticky;top:0;z-index:1000;background:rgba(10,8,4,.55);backdrop-filter:blur(40px) saturate(1.8);border-bottom:1px solid rgba(255,255,255,.03)}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.06),rgba(249,115,22,.06),transparent)}
+.hdr{max-width:var(--mw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 36px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:36px;height:36px;flex-shrink:0}
+.logo-t{display:flex;flex-direction:column;line-height:1.1}
+.logo-m{font-size:.95rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.logo-m .a{background:linear-gradient(135deg,var(--c),var(--v));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-m .q{color:var(--tb)}
+.logo-s{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--td)}
+nav{display:flex;align-items:center;gap:2px}
+nav a{color:var(--td);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.04em;padding:8px 16px;border-radius:8px;transition:all .3s;white-space:nowrap}
+nav a:hover{color:var(--c);background:rgba(245,158,11,.04)}
+nav a.act{color:var(--c);background:rgba(245,158,11,.06)}
+.nav-cta{background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(249,115,22,.1))!important;border:1px solid rgba(245,158,11,.15)!important;color:var(--c)!important;font-weight:600!important}
+main{max-width:var(--mw);margin:0 auto;padding:0 36px;position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.rv.v{opacity:1;transform:translateY(0)}
+.hero{position:relative;padding:120px 0 100px;text-align:center;overflow:visible}
+.ho{position:absolute;pointer-events:none;border-radius:50%;filter:blur(120px)}
+.ho1{width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,.08),transparent 70%);top:-120px;left:-150px;animation:od 18s ease-in-out infinite}
+.ho2{width:500px;height:500px;background:radial-gradient(circle,rgba(249,115,22,.06),transparent 70%);top:-50px;right:-180px;animation:od2 22s ease-in-out infinite}
+.ho3{width:350px;height:350px;background:radial-gradient(circle,rgba(239,68,68,.04),transparent 70%);bottom:-100px;left:35%;animation:od 25s ease-in-out infinite}
+.hr{position:absolute;top:50%;left:50%;border-radius:50%;pointer-events:none}
+.hr1{width:650px;height:650px;border:1px solid rgba(245,158,11,.03);animation:rr 90s linear infinite}
+.hr2{width:850px;height:850px;border:1px solid rgba(249,115,22,.02);animation:rr 140s linear infinite reverse}
+.hc{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:1.04;margin-bottom:28px;animation:fu .8s ease both}
+.hero h1 .tw{color:var(--tb)}.hero h1 .tc{background:linear-gradient(135deg,var(--c),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero h1 .tv{background:linear-gradient(135deg,var(--v),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .lead{font-size:1.12rem;color:var(--t);max-width:640px;margin:0 auto 48px;line-height:1.85;animation:fu .8s ease .15s both}
+.btn-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fu .8s ease .3s both}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 38px;border-radius:14px;font-size:.88rem;font-weight:600;text-decoration:none;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.bp{color:var(--bg);background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 4px 36px rgba(245,158,11,.2),inset 0 1px 0 rgba(255,255,255,.2)}
+.bp:hover{box-shadow:0 8px 52px rgba(245,158,11,.35);transform:translateY(-3px) scale(1.02)}
+.bp::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);background-size:200% 100%;animation:sh 4s ease infinite}
+.bs{color:var(--tb);background:var(--g1);border:1px solid var(--gb)}.bs:hover{border-color:rgba(249,115,22,.2);background:rgba(249,115,22,.06);transform:translateY(-3px)}
+.btn svg{width:16px;height:16px;flex-shrink:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:80px 0 0;border-radius:var(--r);overflow:hidden;animation:fu .8s ease .45s both}
+.stat{padding:32px 24px;background:var(--g1);text-align:center;transition:background .4s}.stat:hover{background:var(--g2)}
+.stat-n{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px;background:linear-gradient(135deg,var(--c),var(--v));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-l{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--td)}
+section{padding:96px 0}
+.sm{display:flex;align-items:center;gap:14px;margin-bottom:32px}
+.sm-line{width:40px;height:2px;background:linear-gradient(90deg,var(--c),var(--v));border-radius:1px}
+.sm-tag{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--td)}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.04em;color:var(--tb);margin-bottom:10px;line-height:1.12}
+.sub{font-size:.92rem;color:var(--td);margin-bottom:40px;max-width:560px}
+h3{font-size:1.12rem;font-weight:700;color:var(--tb);margin:36px 0 14px}p+p{margin-top:16px}strong{color:var(--tb);font-weight:600}
+a.il{color:var(--c);text-decoration:none;border-bottom:1px solid rgba(245,158,11,.25);transition:all .3s}.il:hover{color:var(--tb);border-color:var(--tb)}
+a.il.cy{color:#00e5ff;border-color:rgba(0,229,255,.25)}.il.cy:hover{color:var(--tb)}
+a.il.gr{color:#00ff88;border-color:rgba(0,255,136,.25)}.il.gr:hover{color:var(--tb)}
+a.il.vi{color:#a855f7;border-color:rgba(168,85,247,.25)}.il.vi:hover{color:var(--tb)}
+a.il.ma{color:#e040fb;border-color:rgba(224,64,251,.25)}.il.ma:hover{color:var(--tb)}
+a.il.rd{color:#ef4444;border-color:rgba(239,68,68,.25)}.il.rd:hover{color:var(--tb)}
+.divider{height:1px;border:0;background:linear-gradient(90deg,transparent,rgba(245,158,11,.05),rgba(249,115,22,.05),transparent)}
+.ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--gb)}.ic svg{width:24px;height:24px}
+.ic-c{background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.1)}.ic-c svg{color:var(--c)}
+.ic-v{background:rgba(249,115,22,.06);border-color:rgba(249,115,22,.1)}.ic-v svg{color:var(--v)}
+.ic-m{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.1)}.ic-m svg{color:var(--m)}
+.ic-w{background:rgba(168,85,247,.06);border-color:rgba(168,85,247,.1)}.ic-w svg{color:var(--w)}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0}
+.fc{padding:32px 28px;border-radius:var(--r);background:var(--g1);border:1px solid var(--gb);position:relative;overflow:hidden;transition:all .5s cubic-bezier(.16,1,.3,1)}
+.fc:hover{border-color:var(--gbh);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.fc .ic{margin-bottom:20px}.fc h4{font-size:.95rem;font-weight:700;color:var(--tb);margin-bottom:10px}.fc p{font-size:.84rem;color:var(--t);line-height:1.75}
+.gc{position:relative;background:var(--g1);border:1px solid var(--gb);border-radius:var(--r);padding:40px;margin:40px 0;overflow:hidden;transition:all .5s cubic-bezier(.16,1,.3,1)}
+.gc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent)}
+.gc:hover{border-color:var(--gbh);transform:translateY(-2px)}
+.co{position:relative;padding:28px 32px 28px 38px;border-radius:var(--r);margin:36px 0;overflow:hidden}
+.co::before{content:'';position:absolute;top:14px;bottom:14px;left:0;width:3px;border-radius:2px}
+.co.cy{background:linear-gradient(135deg,rgba(245,158,11,.04),rgba(245,158,11,.01));border:1px solid rgba(245,158,11,.06)}.co.cy::before{background:var(--c);box-shadow:0 0 14px var(--c)}
+.co.vi{background:linear-gradient(135deg,rgba(249,115,22,.04),rgba(249,115,22,.01));border:1px solid rgba(249,115,22,.06)}.co.vi::before{background:var(--v);box-shadow:0 0 14px var(--v)}
+.co.ma{background:linear-gradient(135deg,rgba(239,68,68,.04),rgba(239,68,68,.01));border:1px solid rgba(239,68,68,.06)}.co.ma::before{background:var(--m);box-shadow:0 0 14px var(--m)}
+.co.wa{background:linear-gradient(135deg,rgba(168,85,247,.04),rgba(168,85,247,.01));border:1px solid rgba(168,85,247,.06)}.co.wa::before{background:var(--w);box-shadow:0 0 14px var(--w)}
+.co-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.co-h .dot{width:7px;height:7px;border-radius:50%}
+.co.cy .dot{background:var(--c);box-shadow:0 0 8px var(--c)}.co.vi .dot{background:var(--v);box-shadow:0 0 8px var(--v)}.co.ma .dot{background:var(--m);box-shadow:0 0 8px var(--m)}.co.wa .dot{background:var(--w);box-shadow:0 0 8px var(--w)}
+.co-h strong{font-size:.92rem;color:var(--tb)}.co p{font-size:.88rem;line-height:1.8}
+.tw-w{overflow-x:auto;margin:28px 0;border-radius:var(--rs);border:1px solid var(--gb)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}thead{background:rgba(255,255,255,.02)}
+th{text-align:left;padding:15px 24px;font-weight:600;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);border-bottom:1px solid var(--gb)}
+td{padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.02);color:var(--td);transition:all .3s}tr:last-child td{border-bottom:0}tr:hover td{color:var(--t);background:rgba(255,255,255,.01)}
+.steps{counter-reset:step;list-style:none;margin:40px 0;position:relative}
+.steps::before{content:'';position:absolute;left:23px;top:30px;bottom:30px;width:1px;background:linear-gradient(180deg,var(--c),var(--v),transparent)}
+.steps li{counter-increment:step;position:relative;padding:24px 0 24px 76px}
+.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:22px;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;background:var(--bg2);border:1px solid var(--gb);color:var(--c)}
+.steps li+li{border-top:1px solid rgba(255,255,255,.025)}
+.steps li strong{color:var(--tb);display:block;margin-bottom:6px;font-size:.95rem}.steps li p{font-size:.86rem;color:var(--t);margin:0;line-height:1.78}
+.ents{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.tag{padding:8px 20px;border-radius:50px;font-size:.74rem;font-weight:500;background:var(--g1);border:1px solid var(--gb);color:var(--td);transition:all .35s;cursor:default}
+.tag:hover{border-color:rgba(245,158,11,.15);color:var(--c);background:rgba(245,158,11,.03)}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.03)}
+.faq-q{padding:26px 0;font-weight:600;color:var(--tb);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.95rem;transition:color .3s;user-select:none;gap:16px}.faq-q:hover{color:var(--c)}
+.faq-ico{width:32px;height:32px;border-radius:10px;border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--g1);transition:all .4s}
+.faq-ico span{display:block;font-size:.85rem;color:var(--c);transition:transform .4s cubic-bezier(.16,1,.3,1);line-height:1}
+.faq-item.open .faq-ico{background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.15)}.faq-item.open .faq-ico span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),padding .5s;color:var(--t);font-size:.88rem;line-height:1.82}.faq-item.open .faq-a{max-height:600px;padding-bottom:26px}
+footer{padding:72px 36px 48px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.05),rgba(249,115,22,.05),transparent)}
+.ft{max-width:var(--mw);margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.ft-b{display:flex;align-items:center;gap:10px;margin-bottom:14px}.ft-b span{font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tb)}
+.ft p{font-size:.8rem;color:var(--td);line-height:1.7;max-width:300px}
+.ft h5{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--td);margin-bottom:14px}
+.ft a{display:block;font-size:.8rem;color:var(--t);text-decoration:none;padding:4px 0;transition:color .3s}.ft a:hover{color:var(--c)}
+.ft-line{max-width:var(--mw);margin:36px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.025);display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:var(--td);flex-wrap:wrap;gap:8px}
+.ft-line a{color:var(--c);text-decoration:none;border-bottom:1px solid rgba(245,158,11,.2);transition:all .3s}.ft-line a:hover{color:var(--tb);border-color:transparent}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.hdr{padding:0 20px}main{padding:0 20px}.hero{padding:80px 0 60px}.fg{grid-template-columns:1fr}section{padding:64px 0}nav a{padding:6px 10px;font-size:.72rem}footer{padding:48px 20px 36px}.ft{grid-template-columns:1fr;gap:28px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="gbg"></div>
+<div id="pb"></div>
+<header>
+<div class="hdr">
+<a href="/" class="logo">
+<svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="rgba(245,158,11,0.06)" stroke="rgba(245,158,11,0.15)" stroke-width="1"/><rect x="6" y="11" width="24" height="14" rx="3" fill="none" stroke="url(#lg1)" stroke-width="1.2"/><line x1="6" y1="16" x2="30" y2="16" stroke="url(#lg1)" stroke-width=".8"/><circle cx="12" cy="21" r="2.5" fill="url(#lg1)"/><defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs></svg>
+<div class="logo-t"><div class="logo-m"><span class="a">QUANTUM</span><span class="q">PAY</span></div><div class="logo-s">Kvantesikre betalinger</div></div>
+</a>
+<nav>
+<a href="#trusler">Trusler</a>
+<a href="#krypto">Kryptovaluta</a>
+<a href="#losninger">Løsninger</a>
+<a href="#handlingsplan">Plan</a>
+<a href="#faq">FAQ</a>
+<a href="https://aiquantum.no" class="nav-cta" target="_blank" rel="noopener">AIQUANTUM.no</a>
+</nav>
+</div>
+</header>
+<main>
+
+<section class="hero">
+<div class="ho ho1"></div><div class="ho ho2"></div><div class="ho ho3"></div>
+<div class="hr hr1"></div><div class="hr hr2"></div>
+<div class="hc">
+<h1><span class="tc">Kvantesikre</span><span class="tw"> betalinger og </span><span class="tv">fremtidens fintech</span></h1>
+<p class="lead">Kvantedatamaskiner vil bryte krypteringen som beskytter alle digitale betalinger. SWIFT, kortnettverk, nettbank, Vipps og kryptovaluta er alle sårbare. Her lærer du hva som skjer og hva du kan gjøre.</p>
+<div class="btn-row">
+<a href="#trusler" class="btn bp">Forstå truslene <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+<a href="#handlingsplan" class="btn bs">Handlingsplan for banker</a>
+</div>
+</div>
+<div class="stats rv">
+<div class="stat"><div class="stat-n">$2.1T</div><div class="stat-l">Daglig SWIFT-volum</div></div>
+<div class="stat"><div class="stat-n">2030</div><div class="stat-l">Estimert Q-Day</div></div>
+<div class="stat"><div class="stat-n">100%</div><div class="stat-l">RSA/ECC avhengig</div></div>
+<div class="stat"><div class="stat-n">5-10 år</div><div class="stat-l">Migreringstid</div></div>
+</div>
+</section>
+
+<hr class="divider">
+
+<!-- TRUSLER -->
+<section id="trusler" class="rv">
+<div class="sm"><div class="sm-line"></div><span class="sm-tag">Trussel</span></div>
+<h2>Kvantetrusselen mot betalingssystemer</h2>
+<p class="sub">Hver eneste digitale betaling du gjør avhenger av kryptering som kan brytes.</p>
+<p><strong>Kort svar:</strong> Alle digitale betalingssystemer bruker asymmetrisk kryptografi (RSA eller ECC) for autentisering, nøkkelutveksling og digitale signaturer. <a href="https://qubits.no" class="il gr">Kvantedatamaskiner med tilstrekkelig mange qubits</a> kan bryte begge med Shors algoritme. Konsekvensene for finanssektoren er potensielt katastrofale.</p>
+<p>Når du bruker nettbanken, gjør en Vipps-betaling eller handler med kredittkort, skjer det en kryptografisk dans i bakgrunnen. TLS-protokollen oppretter en sikker kanal med RSA eller ECDH for nøkkelutveksling. Digitale sertifikater verifiserer at banken er den den utgir seg for. Transaksjoner signeres med ECDSA eller RSA. Alt dette brytes av Shors algoritme.</p>
+
+<div class="fg">
+<div class="fc"><div class="ic ic-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="7" cy="15" r="1.5"/><line x1="14" y1="15" x2="19" y2="15"/></svg></div><h4>Kortbetalinger</h4><p>Visa, Mastercard og andre bruker RSA/ECC for transaksjonsautorisering og PIN-verifisering. EMV-chipper signerer med ECDSA. Alle sårbare for kvanteangrep.</p></div>
+<div class="fc"><div class="ic ic-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l4-4h10l4 4v8l-4 4H7l-4-4V8z"/><circle cx="12" cy="12" r="3"/></svg></div><h4>SWIFT-nettverket</h4><p>Over $2 billioner daglig. SWIFT bruker TLS med RSA/ECC mellom banker. En kvantedatamaskin kan potensielt avlytte eller manipulere meldinger mellom finansinstitusjoner.</p></div>
+<div class="fc"><div class="ic ic-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/><circle cx="12" cy="12" r="4"/></svg></div><h4>Nettbank og mobil</h4><p>BankID bruker RSA-sertifikater. Vipps avhenger av BankID. Nettbanker bruker TLS. Hele den norske betalingsinfrastrukturen hviler på kryptografi som er sårbar.</p></div>
+</div>
+
+<div class="gc">
+<h3>Sårbarhetsoversikt: Betalingsinfrastruktur</h3>
+<div class="tw-w"><table>
+<thead><tr><th>System</th><th>Kryptografi</th><th>Kvantetrussel</th><th>Risikonivå</th><th>Tidshorisont</th></tr></thead>
+<tbody>
+<tr><td>SWIFT</td><td>TLS (RSA/ECC)</td><td>Shors algoritme</td><td style="color:var(--m)">Kritisk</td><td>2030-2040</td></tr>
+<tr><td>Visa/Mastercard EMV</td><td>ECDSA, RSA</td><td>Shors algoritme</td><td style="color:var(--m)">Kritisk</td><td>2030-2040</td></tr>
+<tr><td>BankID Norge</td><td>RSA-2048</td><td>Shors algoritme</td><td style="color:var(--m)">Kritisk</td><td>2030-2040</td></tr>
+<tr><td>Vipps</td><td>Via BankID + TLS</td><td>Shors algoritme</td><td style="color:var(--v)">Høy</td><td>2030-2040</td></tr>
+<tr><td>Bitcoin</td><td>ECDSA (secp256k1)</td><td>Shors algoritme</td><td style="color:var(--m)">Kritisk</td><td>2030-2040</td></tr>
+<tr><td>Ethereum</td><td>ECDSA (secp256k1)</td><td>Shors algoritme</td><td style="color:var(--m)">Kritisk</td><td>2030-2040</td></tr>
+<tr><td>AES-256 (symmetric)</td><td>AES-256</td><td>Grovers (sqrt speedup)</td><td style="color:var(--c2)">Lav</td><td>Minimal trussel</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="co ma">
+<div class="co-h"><span class="dot"></span><strong>Harvest Now, Decrypt Later — Finansversjonen</strong></div>
+<p>Statlige aktører og avanserte kriminelle fanger allerede opp kryptert finansiell kommunikasjon. Kontoinformasjon, transaksjonshistorikk, forretningsstrategier og fusjonsdata har verdi i årevis. Når kvantedatamaskiner kan dekryptere, vil all denne historiske dataen være eksponert. For fullstendig trusselmodellering, se <a href="https://quantumsec.no" class="il rd">QuantumSec.no</a>. For enterprise compliance og migreringsstrategi, se <a href="https://quantumsecurity.no" class="il vi">QuantumSecurity.no</a>.</p>
+</div>
+</section>
+
+<hr class="divider">
+
+<!-- KRYPTO -->
+<section id="krypto" class="rv">
+<div class="sm"><div class="sm-line"></div><span class="sm-tag">Kryptovaluta</span></div>
+<h2>Kryptovaluta og kvantedatamaskiner</h2>
+<p class="sub">Bitcoin, Ethereum og hele kryptøkosystemet er i faresonen.</p>
+<p><strong>Kort svar:</strong> Kryptovalutaer bruker ECDSA (Elliptic Curve Digital Signature Algorithm) for å signere transaksjoner. En tilstrekkelig kraftig kvantedatamaskin kan utlede private nøkler fra offentlige nøkler, noe som gjør det mulig å stjele midler. For teknisk dybde om <a href="https://qubits.no" class="il gr">qubitene som kreves, se Qubits.no</a>.</p>
+
+<p><strong>Bitcoin</strong> er spesielt sårbart fordi offentlige nøkler eksponeres når en adresse bruker midler. Anslagsvis 25% av alle Bitcoin befinner seg på adresser med eksponerte offentlige nøkler. I tillegg er det et tidsvindu mellom en transaksjon kringkastes og bekreftes der en kvantedatamaskin teoretisk kan forfalske signaturen.</p>
+
+<p><strong>Ethereum</strong> og de fleste andre blokkjeder bruker den samme kryptografien og er like sårbare. Ethereums overgang til Proof of Stake endrer ikke den kryptografiske sårbarheten for transaksjoner og kontoer.</p>
+
+<div class="co cy">
+<div class="co-h"><span class="dot"></span><strong>Kvanteresistente blokkjeder</strong></div>
+<p>Flere prosjekter utvikler allerede kvanteresistente løsninger. QRL (Quantum Resistant Ledger) bruker XMSS hashbaserte signaturer. Bitcoin-samfunnet diskuterer softfork for post-kvante signaturer. Ethereum har kvantesikkerhet på sitt langsiktige veikart. Utfordringen er at post-kvante signaturer er mye større enn ECDSA, noe som påvirker blokkjede-kapasitet og transaksjonskostnader.</p>
+</div>
+
+<h3>Stablecoins og DeFi</h3>
+<p>Stablecoins som USDT og USDC, samt hele DeFi-økosystemet, arver den underliggende blokkjedens kryptografiske svakheter. Smarte kontrakter som bruker ECDSA-verifikasjon er direkte sårbare. Total verdi låst i DeFi overstiger $100 milliarder, alt beskyttet av kryptografi som vil brytes. For skybasert kvanteberegning som kan akselerere forskning på dette, se <a href="https://quantumcloud.no" class="il cy">QuantumCloud.no</a>.</p>
+</section>
+
+<hr class="divider">
+
+<!-- LOSNINGER -->
+<section id="losninger" class="rv">
+<div class="sm"><div class="sm-line"></div><span class="sm-tag">Løsninger</span></div>
+<h2>Post-kvante kryptografi for betalinger</h2>
+<p class="sub">Algoritmene og strategiene som beskytter fremtidens finanssystemer.</p>
+<p>NIST standardiserte i 2024 de første post-kvante algoritmene. Disse er matematisk motstandsdyktige mot både klassiske og kvanteangrep. For finanssektoren er to algoritmer spesielt relevante. <a href="https://quantumsecurity.no" class="il vi">QuantumSecurity.no</a> dekker den tekniske implementeringen i detalj.</p>
+
+<div class="fg">
+<div class="fc"><div class="ic ic-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>CRYSTALS-Kyber (ML-KEM)</h4><p>Erstatter RSA/ECDH for nøkkelinnkapsling og nøkkelutveksling. Basert på gitterproblemer. Raskere enn RSA, større nøkler men overkommelig for betalingssystemer.</p></div>
+<div class="fc"><div class="ic ic-v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M12 3v10l3-3M12 13l-3-3"/></svg></div><h4>CRYSTALS-Dilithium (ML-DSA)</h4><p>Erstatter RSA/ECDSA for digitale signaturer. Signerer transaksjoner, sertifikater og meldinger kvantesikkert. Noe større signaturer enn ECDSA.</p></div>
+<div class="fc"><div class="ic ic-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 4l16 16M20 4L4 20"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Hybrid-modus</h4><p>Kjør post-kvante og klassisk kryptografi parallelt. Hvis én brytes, beskytter den andre fortsatt. Anbefalt overgangsmetode av BSI, ANSSI og NSA.</p></div>
+</div>
+
+<div class="gc">
+<h3>Algoritmstørrelser: Klassisk vs post-kvante</h3>
+<div class="tw-w"><table>
+<thead><tr><th>Parameter</th><th>RSA-2048</th><th>ECDSA-256</th><th>Kyber-768</th><th>Dilithium-3</th></tr></thead>
+<tbody>
+<tr><td>Offentlig nøkkel</td><td>256 bytes</td><td>64 bytes</td><td>1 184 bytes</td><td>1 952 bytes</td></tr>
+<tr><td>Privat nøkkel</td><td>~2 048 bytes</td><td>32 bytes</td><td>2 400 bytes</td><td>4 000 bytes</td></tr>
+<tr><td>Signatur / ciphertext</td><td>256 bytes</td><td>64 bytes</td><td>1 088 bytes</td><td>3 293 bytes</td></tr>
+<tr><td>Kvantesikker?</td><td style="color:var(--m)">Nei</td><td style="color:var(--m)">Nei</td><td style="color:var(--c)">Ja</td><td style="color:var(--c)">Ja</td></tr>
+</tbody></table></div>
+</div>
+
+<h3>Quantum Key Distribution for finans</h3>
+<p>QKD bruker kvantemekanikken selv for å distribuere nøkler med fysisk garantert sikkerhet. Europeiske banker tester allerede QKD-nettverk gjennom EuroQCI-initiativet. Kina har operativt kvantekommunikasjonsnettverk mellom Beijing og Shanghai som brukes av finansinstitusjoner. For den tekniske bakgrunnen, se <a href="https://aiquantum.no" class="il cy">AIQUANTUM.no</a> sin kryptografiseksjon.</p>
+</section>
+
+<hr class="divider">
+
+<!-- CBDC -->
+<section id="cbdc" class="rv">
+<div class="sm"><div class="sm-line"></div><span class="sm-tag">Fremtiden</span></div>
+<h2>Digitale sentralbankvalutaer og kvantesikkerhet</h2>
+<p class="sub">CBDC-er må designes for en kvanteverden fra dag én.</p>
+<p>Digitale sentralbankvalutaer (CBDC) som den digitale kronen, den digitale euroen og Kinas e-CNY er designet for å vare i årtier. Det betyr at de absolutt må være kvantesikre fra starten. Å migrere en CBDC etter lansering ville vært ekstremt komplisert og kostbart.</p>
+<p>Norges Bank evaluerer en digital krone som del av europeiske samarbeidsinitiativer. ECB har eksplisitt nevnt kvantesikkerhet som et designkrav for den digitale euroen. Bank of England og Federal Reserve gjør tilsvarende vurderinger.</p>
+
+<div class="co vi">
+<div class="co-h"><span class="dot"></span><strong>CBDC-sikkerhet krever kvantetenkning nå</strong></div>
+<p>En CBDC som lanseres med RSA eller ECC vil ha en innebygd utløpsdato. Post-kvante kryptografi bør være fundamentet, med hybrid-modus for bakoverkompatibilitet. Kryptoagilitet er essensielt slik at algoritmer kan oppgraderes etter hvert som standardene modnes. For enterprise-strategi rundt denne overgangen, se <a href="https://quantumsecurity.no" class="il vi">QuantumSecurity.no</a>.</p>
+</div>
+</section>
+
+<hr class="divider">
+
+<!-- HANDLINGSPLAN -->
+<section id="handlingsplan" class="rv">
+<div class="sm"><div class="sm-line"></div><span class="sm-tag">Strategi</span></div>
+<h2>Handlingsplan for norske finansinstitusjoner</h2>
+<p class="sub">Åtte steg fra sårbar til kvantesikker.</p>
+<ol class="steps">
+<li><strong>Kryptografisk inventar</strong><p>Kartlegg alle kryptografiske algoritmer i bruk på tvers av systemer: TLS-sertifikater, API-sikkerhet, databasekryptering, nøkkellagring, HSM-er. <a href="https://quantumsecurity.no" class="il vi">QuantumSecurity.no</a> har en komplett guide for enterprise compliance.</p></li>
+<li><strong>Risikovurdering</strong><p>Klassifiser data etter sensitivitet og levetid. Finansielle transaksjoner med lang verdi, kundeinformasjon og regulatoriske rapporter har høyest prioritet. <a href="https://quantumsec.no" class="il rd">QuantumSec.no</a> dekker trusselmodellering.</p></li>
+<li><strong>Implementer kryptoagilitet</strong><p>Redesign systemer slik at krypteringsalgoritmer kan byttes uten applikasjonsendringer. Dette er den viktigste enkeltinvesteringen du kan gjøre nå.</p></li>
+<li><strong>Pilot med post-kvante algoritmer</strong><p>Test CRYSTALS-Kyber og CRYSTALS-Dilithium i sandkassemiljøer. Mål ytelsespåvirkning, nøkkelstørrelser og kompatibilitet med eksisterende infrastruktur.</p></li>
+<li><strong>Hybrid-modus i produksjon</strong><p>Rull ut hybrid klassisk + post-kvante kryptografi for de mest kritiske systemene først: SWIFT-tilkobling, korttransaksjoner og nettbank-autentisering.</p></li>
+<li><strong>Leverandørevaluering</strong><p>Krev kvantesikkerhets-veikart fra alle leverandører: HSM-produsenter, betalingsgateway-leverandører, sertifikatutstedere og sky-tilbydere. Se <a href="https://quantumcloud.no" class="il cy">QuantumCloud.no</a> for sky-vurderinger.</p></li>
+<li><strong>Regulatorisk forberedelse</strong><p>Følg krav fra Finanstilsynet, EBA og DORA. Forhåndsplanlegg for kommende post-kvante regulatoriske krav som forventes innen 2028-2030.</p></li>
+<li><strong>Kontinuerlig overvåking</strong><p>Følg kvantedatamaskinens utvikling på <a href="https://qubits.no" class="il gr">Qubits.no</a> og den bredere teknologiutviklingen på <a href="https://aiquantum.no" class="il cy">AIQUANTUM.no</a>. Revider kvantestrategi årlig.</p></li>
+</ol>
+<div class="co wa">
+<div class="co-h"><span class="dot"></span><strong>Regulatorisk drivkraft</strong></div>
+<p>EU Digital Operational Resilience Act (DORA) krever allerede at finansinstitusjoner vurderer fremvoksende teknologitrusler. Kvantetrusselen faller eksplisitt under dette. Finanstilsynet i Norge implementerer DORA, og det forventes at post-kvante krav blir eksplisitte innen 2028. <a href="https://it-firma.no" class="il cy" target="_blank" rel="noopener">IT-FIRMA</a> tilbyr strategisk rådgivning for denne overgangen.</p>
+</div>
+</section>
+
+<hr class="divider">
+
+<!-- BEGREPER -->
+<section id="begreper" class="rv">
+<div class="sm"><div class="sm-line"></div><span class="sm-tag">Ordliste</span></div>
+<h2>Nøkkelbegreper for kvantesikre betalinger</h2>
+<p class="sub">Vokabularet du trenger for å snakke med leverandører og regulatorer.</p>
+<p><strong>Kryptoagilitet</strong> er evnen til å bytte krypteringsalgoritmer raskt uten endringer i applikasjonslogikk — det viktigste designprinsippet for kvanteklar infrastruktur. <strong>HSM (Hardware Security Module)</strong> er fysiske enheter som lagrer og bruker kryptografiske nøkler sikkert — de fleste støtter ennå ikke post-kvante algoritmer. <strong>PCI DSS</strong> er sikkerhetsstandarden for betalingskortindustrien som vil kreve kvantesikker kryptografi i fremtidige versjoner.</p>
+<div class="ents">
+<span class="tag">SWIFT</span><span class="tag">EMV</span><span class="tag">PCI DSS</span><span class="tag">BankID</span><span class="tag">Vipps</span><span class="tag">TLS</span><span class="tag">RSA-2048</span><span class="tag">ECDSA</span><span class="tag">ECDH</span><span class="tag">CRYSTALS-Kyber</span><span class="tag">CRYSTALS-Dilithium</span><span class="tag">FALCON</span><span class="tag">Kryptoagilitet</span><span class="tag">HSM</span><span class="tag">Q-Day</span><span class="tag">CBDC</span><span class="tag">Digital krone</span><span class="tag">QKD</span><span class="tag">EuroQCI</span><span class="tag">Hybrid-modus</span><span class="tag">Shors algoritme</span><span class="tag">Harvest Now Decrypt Later</span><span class="tag">Bitcoin ECDSA</span><span class="tag">DeFi</span><span class="tag">DORA</span><span class="tag">Finanstilsynet</span><span class="tag">EBA</span><span class="tag">NIST PQC</span>
+</div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section id="faq" class="rv">
+<div class="sm"><div class="sm-line"></div><span class="sm-tag">Spørsmål og svar</span></div>
+<h2>Ofte stilte spørsmål om kvantesikre betalinger</h2>
+<p class="sub">Svar på det norske finansinstitusjoner lurer på.</p>
+
+<div class="faq-item"><div class="faq-q">Er betalingssystemer virkelig sårbare for kvanteangrep?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">Ja, uten unntak. Alle digitale betalingssystemer bruker RSA eller ECC for autentisering og nøkkelutveksling. Shors algoritme bryter begge. SWIFT, Visa, Mastercard, BankID, Vipps, nettbanker og kryptovalutaer er alle berørt. Tidspunktet er usikkert, men at det skjer er faglig konsensus.</div></div>
+
+<div class="faq-item"><div class="faq-q">Hva skjer med Bitcoin og kryptovaluta?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">Bitcoin bruker ECDSA for transaksjonsignaturer. En kvantedatamaskin med ~2500 logiske qubits kan forfalske signaturer og stjele midler. Adresser med eksponerte offentlige nøkler (~25% av alle BTC) er mest sårbare. Migrering til kvantesikre signaturer krever konsensus i nettverket og vil ta tid. <a href="https://qubits.no" class="il gr">Qubits.no</a> dekker den tekniske terskelen.</div></div>
+
+<div class="faq-item"><div class="faq-q">Er Vipps og BankID trygge mot kvanteangrep?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">Nei, ikke i nåværende form. BankID bruker RSA-sertifikater som er direkte sårbare for Shors algoritme. Vipps avhenger av BankID og bankenes TLS-infrastruktur. Begge må migrere til post-kvante kryptografi. Den norske finanssektoren bør følge europeiske standarder for overgangsplaner.</div></div>
+
+<div class="faq-item"><div class="faq-q">Hva er post-kvante kryptografi for betalinger?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">Post-kvante kryptografi bruker matematiske problemer som er resistente mot kvanteangrep. CRYSTALS-Kyber erstatter RSA/ECDH for nøkkelutveksling. CRYSTALS-Dilithium erstatter RSA/ECDSA for signaturer. Begge er standardisert av NIST. <a href="https://quantumsecurity.no" class="il vi">QuantumSecurity.no</a> har implementeringsguider for enterprise-miljøer.</div></div>
+
+<div class="faq-item"><div class="faq-q">Hva koster det å migrere til kvantesikre betalinger?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">Det varierer etter kompleksitet. Kryptografisk inventar og risikovurdering er relativt rimelig — dager til uker for et team. Kryptoagilitet krever arkitekturendringer som kan ta måneder. Selve algoritmebytte er teknisk overkommelig. Den største kostnaden er testing og validering av alle integrasjoner, noe som kan ta 1-3 år for store banker.</div></div>
+
+<div class="faq-item"><div class="faq-q">Hva er Harvest Now, Decrypt Later for finans?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">Angripere fanger opp kryptert finanskommunikasjon i dag for å dekryptere den når kvantedatamaskiner blir kraftige nok. SWIFT-meldinger, transaksjonsdata, fusjonsforhandlinger og kundeinformasjon samles allerede inn. Data med lang verdi er spesielt utsatt. <a href="https://quantumsec.no" class="il rd">QuantumSec.no</a> har fullstendig trusselanalyse.</div></div>
+
+<div class="faq-item"><div class="faq-q">Hva er digitale sentralbankvalutaer og kvantesikkerhet?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">CBDC-er som digitale kroner designes for årtier og må være kvantesikre fra starten. Norges Bank og ECB evaluerer post-kvante kryptografi i sine CBDC-prosjekter. Å lansere en CBDC med RSA/ECC ville gi den en innebygd utløpsdato.</div></div>
+
+<div class="faq-item"><div class="faq-q">Når må betalingssystemer være kvantesikre?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">NIST anbefaler at migrering starter nå. EU DORA krever allerede vurdering av teknologitrusler. EBA og Finanstilsynet forventes å innføre eksplisitte post-kvante krav innen 2028-2030. Full kvantesikkerhet bør være på plass før Q-Day (estimert 2030-2040). Gitt at migrering tar 5-10 år for store systemer, er det ingen tid å miste.</div></div>
+
+<div class="faq-item"><div class="faq-q">Hva bør norske banker gjøre akkurat nå?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">Start med kryptografisk inventar. Implementer kryptoagilitet i nye systemer. Test CRYSTALS-Kyber og CRYSTALS-Dilithium i sandkasser. Krev kvantesikkerhets-veikart fra leverandører. Følg DORA-krav. <a href="https://it-firma.no" class="il cy" target="_blank" rel="noopener">IT-FIRMA</a> tilbyr rådgivning, og hele kunnskapsbasen på <a href="https://aiquantum.no" class="il cy">AIQUANTUM.no</a> gir deg konteksten du trenger.</div></div>
+
+<div class="faq-item"><div class="faq-q">Er QKD en realistisk løsning for betalingssikkerhet?<div class="faq-ico"><span>+</span></div></div><div class="faq-a">For punkt-til-punkt kommunikasjon mellom store finansinstitusjoner, ja. EuroQCI bygger et europeisk kvantekommunikasjonsnettverk. Kina bruker allerede QKD for bankoverføringer mellom byer. For massemarkedet (kortbetalinger, mobilbetaling) er post-kvante kryptografi den praktiske løsningen, da QKD krever spesialisert infrastruktur.</div></div>
+</section>
+
+</main>
+
+<footer>
+<div class="ft">
+<div>
+<div class="ft-b"><span>QUANTUMPAY.NO</span></div>
+<p>Norges ressurs for kvantesikre betalingsløsninger og fintech-sikkerhet. En del av <a href="https://aiquantum.no" target="_blank" rel="noopener">AIQUANTUM.no</a>-økosystemet.</p>
+</div>
+<div>
+<h5>Innhold</h5>
+<a href="#trusler">Kvantetrusler</a>
+<a href="#krypto">Kryptovaluta</a>
+<a href="#losninger">Post-kvante løsninger</a>
+<a href="#cbdc">CBDC-sikkerhet</a>
+<a href="#handlingsplan">Handlingsplan</a>
+<a href="#faq">FAQ</a>
+</div>
+<div>
+<h5>Økosystem</h5>
+<a href="https://aiquantum.no" target="_blank" rel="noopener">AIQUANTUM.no</a>
+<a href="https://qubits.no" target="_blank" rel="noopener">Qubits.no</a>
+<a href="https://quantumcloud.no" target="_blank" rel="noopener">QuantumCloud.no</a>
+<a href="https://quantumsec.no" target="_blank" rel="noopener">QuantumSec.no</a>
+<a href="https://quantumsecurity.no" target="_blank" rel="noopener">QuantumSecurity.no</a>
+</div>
+<div>
+<h5>Selskapet</h5>
+<a href="https://it-firma.no" target="_blank" rel="noopener">IT-FIRMA</a>
+<a href="https://it-firma.no/tjenester" target="_blank" rel="noopener">Tjenester</a>
+<a href="https://it-firma.no/om-oss" target="_blank" rel="noopener">Om oss</a>
+<a href="https://it-firma.no/kontakt" target="_blank" rel="noopener">Kontakt</a>
+</div>
+</div>
+<div class="ft-line">
+<span>&copy; 2026 QuantumPay.no — En del av <a href="https://aiquantum.no" target="_blank" rel="noopener">AIQUANTUM.no</a> | Drevet av <a href="https://it-firma.no" target="_blank" rel="noopener">IT-FIRMA</a></span>
+<span>Kunnskapsformidling, ikke finansiell rådgivning</span>
+</div>
+</footer>
+
+<script>
+(function(){
+var pb=document.getElementById('pb'),hdr=document.querySelector('header'),tick=false;
+function onScroll(){if(!tick){requestAnimationFrame(function(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;pb.style.width=Math.min(p,100)+'%';hdr.style.background=scrollY>40?'rgba(10,8,4,.88)':'rgba(10,8,4,.55)';tick=false});tick=true}}
+window.addEventListener('scroll',onScroll,{passive:true});
+document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){var it=this.parentElement,o=it.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(e){e.classList.remove('open')});if(!o)it.classList.add('open')})});
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var obs=new IntersectionObserver(function(ent){ent.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -60px 0px'});els.forEach(function(e){obs.observe(e)})}else{els.forEach(function(e){e.classList.add('v')})}
+document.querySelectorAll('.gc,.fc').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.background='radial-gradient(circle 250px at '+x+'px '+y+'px,rgba(245,158,11,.03),rgba(255,255,255,.025) 50%,rgba(255,255,255,.025))'});c.addEventListener('mouseleave',function(){c.style.background=''})});
+var sections=document.querySelectorAll('section[id]'),navLinks=document.querySelectorAll('nav a[href^="#"]');
+var navObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){var id=e.target.id;navLinks.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+id)})}})},{threshold:.15,rootMargin:'-80px 0px -60% 0px'});
+sections.forEach(function(s){navObs.observe(s)});
+})();
+</script>
+</body>
+</html>
